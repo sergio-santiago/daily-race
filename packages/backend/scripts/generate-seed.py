@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Genera un seed anonimizado a partir de la base de datos local cargada con un
 snapshot de produccion. Conserva intactos todos los tiempos, posiciones y puntos,
-y sustituye unicamente los datos personales y los identificadores de Google."""
+y sustituye unicamente los datos personales, los identificadores de Google y el
+codigo de la sala."""
 import hashlib
 import pathlib
 import subprocess
 import sys
+
+# El codigo real es un enlace a la sala de la daily, asi que no puede acabar en el
+# seed. Este es de ejemplo y tiene que coincidir con el default de DAILY_MEETING_CODE.
+MEETING_CODE = 'aaa-bbbb-ccc'
 
 # ── Nombres sinteticos ────────────────────────────────────────────────
 # Pool determinista de nombres espanoles con los mismos glifos acentuados
@@ -144,11 +149,11 @@ def main():
     # ── Carreras ───────────────────────────────────────────────────────────
     race_map = {}
     race_rows = []
-    for i, (rid, _conf, meet, green, end, status, processed, created) in enumerate(races):
+    for i, (rid, _conf, _meet, green, end, status, processed, created) in enumerate(races):
         nuevo_id = uuid_from(f'race/{i}')
         race_map[rid] = nuevo_id
         conf = 'conferenceRecords/seed-' + hashlib.sha256(f'conf/{i}'.encode()).hexdigest()[:24]
-        race_rows.append([nuevo_id, conf, meet, green, end, status,
+        race_rows.append([nuevo_id, conf, MEETING_CODE, green, end, status,
                           processed if processed else r'\N', created])
 
     # ── Entradas ───────────────────────────────────────────────────────────
@@ -171,10 +176,9 @@ def main():
         '--   conference_record_name identificador sintetico con prefijo seed-',
         '--   uuid de las tres tablas  regenerados de forma determinista',
         '--',
-        '-- El meeting_code SI es el real de la daily, el mismo que ya esta en el repo como',
-        '-- default de DAILY_MEETING_CODE, porque el seed tiene que cuadrar con la',
-        '-- configuracion local para que el monitor reconozca las carreras. No es un dato',
-        '-- personal, pero si es un enlace a la sala.',
+        '-- El meeting_code es de ejemplo, el mismo que el default de DAILY_MEETING_CODE, porque',
+        '-- el seed tiene que cuadrar con la configuracion local para que el monitor reconozca',
+        '-- las carreras. El real no viaja nunca: es un enlace a la sala.',
         '--',
         '-- Se regenera con packages/backend/scripts/generate-seed.py partiendo de una copia de',
         '-- produccion. Requiere que las migraciones esten aplicadas.',

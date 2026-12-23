@@ -1,7 +1,7 @@
 /** Zona horaria de referencia */
 export const DEFAULT_TIMEZONE = 'Europe/Madrid';
 
-/** Meeting code fijo de la daily de Secture */
+/** Meeting code de ejemplo. El real se define en la variable DAILY_MEETING_CODE */
 export const DAILY_MEETING_CODE = 'aaa-bbbb-ccc';
 
 /** Rango de fechas para consultas "all time" */

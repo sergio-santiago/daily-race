@@ -11,10 +11,9 @@
 --   conference_record_name identificador sintetico con prefijo seed-
 --   uuid de las tres tablas  regenerados de forma determinista
 --
--- El meeting_code SI es el real de la daily, el mismo que ya esta en el repo como
--- default de DAILY_MEETING_CODE, porque el seed tiene que cuadrar con la
--- configuracion local para que el monitor reconozca las carreras. No es un dato
--- personal, pero si es un enlace a la sala.
+-- El meeting_code es de ejemplo, el mismo que el default de DAILY_MEETING_CODE, porque
+-- el seed tiene que cuadrar con la configuracion local para que el monitor reconozca
+-- las carreras. El real no viaja nunca: es un enlace a la sala.
 --
 -- Se regenera con packages/backend/scripts/generate-seed.py partiendo de una copia de
 -- produccion. Requiere que las migraciones esten aplicadas.

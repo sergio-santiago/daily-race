@@ -301,7 +301,7 @@ Lo que se conserva y lo que no:
 - **Intacto**: tiempos, posiciones, puntos, salidas en falso, flags de Busted y fechas. Son los que dan la forma a las graficas
 - **Sustituido**: `display_name` por nombres sinteticos de la misma longitud y con los mismos glifos acentuados (tildes y enyes, que es lo que mide el layout de texto), `google_id` por 21 digitos deterministas falsos, `conference_record_name` por identificadores con prefijo `seed-`, y los UUID de las tres tablas regenerados de forma determinista
 - **Fuera**: la columna `email` no viaja en el seed, se queda a `NULL`. No la usa nada del render
-- **Real a proposito**: el `meeting_code`, que es el mismo que el default de `DAILY_MEETING_CODE`. El seed tiene que cuadrar con la configuracion local para que el monitor reconozca las carreras. No es un dato personal, pero es un enlace a la sala de la daily, asi que conviene saber que esta ahi
+- **De ejemplo**: el `meeting_code`, que es el mismo que el default de `DAILY_MEETING_CODE`. El seed tiene que cuadrar con la configuracion local para que el monitor reconozca las carreras. El real es un enlace a la sala de la daily, asi que el generador lo sustituye siempre
 
 Se regenera con `packages/backend/scripts/generate-seed.py` partiendo de una base local cargada con una copia de produccion y con las migraciones aplicadas.
 
